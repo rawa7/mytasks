@@ -1,0 +1,104 @@
+🚀 QUICK DEPLOY - Follow These Steps:
+
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Deploy to Vercel
+─────────────────────────
+
+Run this command in your terminal:
+
+    cd /Users/golden.bylt/mytasks && vercel
+
+You'll be asked:
+
+1. "Set up and deploy?" → Press Y (Yes)
+2. "Login" → You'll get a verification email or browser window
+3. "Which scope?" → Select your account
+4. "Link to existing project?" → Press N (No)
+5. "What's your project's name?" → Type: mytasks (or any name)
+6. "In which directory is your code?" → Press Enter (use ./)
+7. "Want to override settings?" → Press N (No)
+
+Wait 2-3 minutes... ⏳
+
+You'll get a URL like: https://mytasks-xxx.vercel.app
+
+═══════════════════════════════════════════════════════════════
+
+STEP 2: Add Environment Variables
+─────────────────────────────────────
+
+Run these commands one by one:
+
+    vercel env add NEXT_PUBLIC_SUPABASE_URL production
+
+When prompted, paste:
+    https://mwxivkoyqdzbcjodsrpc.supabase.co
+
+Then:
+
+    vercel env add NEXT_PUBLIC_SUPABASE_ANON_KEY production
+
+When prompted, paste:
+    eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im13eGl2a295cWR6YmNqb2RzcnBjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY3Njk0MzMsImV4cCI6MjA4MjM0NTQzM30.YHZzGbQwgWf4YlRl4uI_mKw9qDCdwgacniDOm135ubY
+
+═══════════════════════════════════════════════════════════════
+
+STEP 3: Redeploy with Environment Variables
+────────────────────────────────────────────────
+
+    vercel --prod
+
+Wait 2 minutes... ⏳
+
+═══════════════════════════════════════════════════════════════
+
+STEP 4: Update Supabase (Important!)
+─────────────────────────────────────
+
+1. Go to: https://mwxivkoyqdzbcjodsrpc.supabase.co
+2. Click: Authentication → URL Configuration
+3. Add your Vercel URL to "Redirect URLs":
+   
+   https://your-app-name.vercel.app/**
+
+4. Click Save
+
+═══════════════════════════════════════════════════════════════
+
+STEP 5: Run Database Migration (if not done)
+─────────────────────────────────────────────────
+
+In Supabase SQL Editor, run:
+
+✅ supabase/migrations/001_initial_schema.sql (if not done)
+✅ supabase/migrations/002_add_archive_and_today.sql (NEW - REQUIRED)
+
+═══════════════════════════════════════════════════════════════
+
+🎉 DONE! Your app is live!
+
+Visit your Vercel URL and test it!
+
+═══════════════════════════════════════════════════════════════
+
+ALTERNATIVE: Deploy via Vercel Dashboard (No CLI needed)
+─────────────────────────────────────────────────────────
+
+1. Push to GitHub first:
+   
+   - Go to: https://github.com/new
+   - Create repo: mytasks
+   - Run:
+     git remote add origin https://github.com/YOUR_USERNAME/mytasks.git
+     git push -u origin main
+
+2. Go to: https://vercel.com/new
+   - Import your GitHub repo
+   - Add environment variables (Step 2 above)
+   - Click Deploy
+
+═══════════════════════════════════════════════════════════════
+
+Need help? See DEPLOY.md for detailed instructions.
+
